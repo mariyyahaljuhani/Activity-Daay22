@@ -1,0 +1,43 @@
+"""
+Day 22 Activity: Interaction Features
+Tasks:
+1) Load interaction dataset
+2) Create multiplicative, additive, and logical interactions
+3) Compute correlations with target
+"""
+
+import pandas as pd
+
+# 1) Load data
+df = pd.read_csv("data/day22_interactions.csv")
+
+# تأكد من اسم عمود الهدف (غيّره إذا مختلف)
+target_col = "target"
+
+# تأكد أن عندك هذه الأعمدة (غيّرها حسب بياناتك)
+f1 = "feature1"
+f2 = "feature2"
+f3 = "feature3"
+
+# 2) Create interaction features
+
+# 🔹 Multiplicative interaction
+df["f1_f2_mult"] = df[f1] * df[f2]
+
+# 🔹 Additive interaction
+df["f1_f2_add"] = df[f1] + df[f2]
+
+# 🔹 Logical interaction (لو القيم 0/1)
+df["f1_and_f3"] = (df[f1].astype(int) & df[f3].astype(int))
+
+# مثال إضافي على logical based on condition
+df["f1_gt_f2"] = (df[f1] > df[f2]).astype(int)
+
+# 3) Compute correlations with target
+correlations = df.corr(numeric_only=True)[target_col].sort_values(ascending=False)
+
+print("=== Correlations with Target ===")
+print(correlations)
+
+print("\n=== Data Preview ===")
+print(df.head())
